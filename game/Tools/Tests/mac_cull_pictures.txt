@@ -1,0 +1,23 @@
+# Mac, 18 Dec 2026: does r.InstanceCulling.OcclusionCull change the picture? The slowest view of l4_cost_low (view 2) is
+# photographed four times with the setting off and four times with it on, 1.5 s apart, to tell what the setting does
+# from what blows through the square by itself.
+0.2   BSGraphicsPreset 0
+0.5   BSUIScale 1.0
+0.6   BSUIShow all 0
+0.7   BSAIClear
+3.0   BSDev goto -139400 52350 0
+7.0   BSPhotoCamOver -139400 52350 170 0 0 0 50
+7.1   BSPhotoLookAtOver -136300 53300 0 0.5 0.5
+11.0  shot mac_cull_off_1
+12.5  shot mac_cull_off_2
+14.0  shot mac_cull_off_3
+15.5  shot mac_cull_off_4
+17.0  r.InstanceCulling.OcclusionCull 1
+20.0  shot mac_cull_on_1
+21.5  shot mac_cull_on_2
+23.0  shot mac_cull_on_3
+24.5  shot mac_cull_on_4
+26.0  r.InstanceCulling.OcclusionCull 0
+26.3  BSPhotoOff
+26.5  BSGraphicsReset
+27.5  quit

@@ -82,7 +82,7 @@ The agents read [AGENTS.md](AGENTS.md) first. It says where things live, how to 
 
 To play, get the build from [itch.io](https://witnesstodark.itch.io/the-broken-sky).
 
-To work on it you need Windows, Unreal Engine 5.9, Visual Studio 2022, Python 3.11 and Git LFS.
+To work on it you need Windows, Unreal Engine 5.9, Visual Studio 2022, Python 3.11 and Git LFS. There is an experimental [macOS guide](docs/BUILDING-MAC.md).
 
 ```powershell
 git clone https://github.com/witnesstodark/broken-sky.git

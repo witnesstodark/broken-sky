@@ -1,0 +1,27 @@
+# Mac, 18 Dec 2026: what the graphics card spends its time on in the two slowest views of l4_cost_low (its views 2 and 7:
+# the long view over the square, and the plateau's river far), on the Low preset. Each view is measured with BSPerf and
+# then ProfileGPU writes the frame's passes to the log.
+#   python3 Tools/Mac/perf.py --test Tools/Tests/mac_gpu_views.txt --label "gpu views" --app Saved/StagedBuilds/Mac/BrokenSky.app
+0.2   BSGraphicsPreset 0
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+0.6   BSUIShow all 0
+0.7   BSAIClear
+3.0   BSDev goto -139400 52350 0
+7.0   BSPhotoCamOver -139400 52350 170 0 0 0 50
+7.1   BSPhotoLookAtOver -136300 53300 0 0.5 0.5
+10.1  BSWhere
+10.3  BSPerf 6
+17.0  BSPerfCount
+17.3  shot mac_gpu_views_1
+17.8  ProfileGPU
+19.5  BSPhotoOff
+20.0  BSTeleport 72727 -36709 17573 86
+20.2  BSLook 86.2 -10.0
+30.2  BSWhere
+30.4  BSPerf 6
+37.0  BSPerfCount
+37.3  shot mac_gpu_views_2
+37.8  ProfileGPU
+39.5  BSGraphicsReset
+40.5  quit

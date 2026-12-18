@@ -1,0 +1,42 @@
+# Mac, 18 Dec 2026: which engine setting lowers the cost of the instanced static meshes in the slowest view of l4_cost_low
+# (view 2), on the Low preset. One setting at a time is changed, the view is measured with BSPerf for 3 s, and the
+# setting is put back. Read the BSPerf lines in the order: none; r.ForceLOD 1; r.ForceLOD 3; r.ForceLOD 7; r.StaticMeshLODDistanceScale 4; r.ViewDistanceScale 0.2; r.InstanceCulling.OcclusionCull 1; r.Nanite.ProxyRenderMode 1; r.EarlyZPass 1; r.Velocity.ForceOutput 0 + r.VelocityOutputPass 0.
+0.2   BSGraphicsPreset 0
+0.5   BSUIScale 1.0
+0.6   BSUIShow all 0
+0.7   BSAIClear
+3.0   BSDev goto -139400 52350 0
+7.0   BSPhotoCamOver -139400 52350 170 0 0 0 50
+7.1   BSPhotoLookAtOver -136300 53300 0 0.5 0.5
+11.5  BSPerf 3
+15.5  r.ForceLOD 1
+17.0  BSPerf 3
+20.5  r.ForceLOD -1
+21.0  r.ForceLOD 3
+22.5  BSPerf 3
+26.0  r.ForceLOD -1
+26.5  r.ForceLOD 7
+28.0  BSPerf 3
+31.5  r.ForceLOD -1
+32.0  r.StaticMeshLODDistanceScale 4
+33.5  BSPerf 3
+37.0  r.StaticMeshLODDistanceScale 1
+37.5  r.ViewDistanceScale 0.2
+39.0  BSPerf 3
+42.5  BSGraphicsPreset 0
+43.0  r.InstanceCulling.OcclusionCull 1
+44.5  BSPerf 3
+48.0  r.InstanceCulling.OcclusionCull 0
+48.5  r.Nanite.ProxyRenderMode 1
+50.0  BSPerf 3
+53.5  r.Nanite.ProxyRenderMode 0
+54.0  r.EarlyZPass 1
+55.5  BSPerf 3
+59.0  r.EarlyZPass 3
+59.5  r.VelocityOutputPass 0
+61.0  BSPerf 3
+64.5  r.VelocityOutputPass 1
+65.0  shot mac_gpu_settings_end
+65.3  BSPhotoOff
+65.5  BSGraphicsReset
+66.5  quit

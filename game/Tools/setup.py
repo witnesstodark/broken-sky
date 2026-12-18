@@ -9,6 +9,13 @@ import sys
 GAME = Path(__file__).resolve().parents[1]
 ZONE = "Content/BrokenSky/Maps/L_Zone.umap"
 DEV = "Content/BrokenSky/Maps/L_Dev.umap"
+# The engine's tools have other names on macOS (Tools/Mac has the scripts that use them).
+if sys.platform == "darwin":
+    ENGINE_FILES = ("Build/BatchFiles/Mac/Build.sh", "Build/BatchFiles/RunUAT.sh",
+                    "Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor", "Build/Build.version")
+else:
+    ENGINE_FILES = ("Build/BatchFiles/Build.bat", "Build/BatchFiles/RunUAT.bat",
+                    "Binaries/Win64/UnrealEditor.exe", "Build/Build.version")
 
 
 def check(engine, dev=False):
@@ -18,8 +25,7 @@ def check(engine, dev=False):
         faults.append("Set BROKEN_SKY_ENGINE to the folder containing Engine.")
     else:
         base = Path(engine) / "Engine"
-        for name in ("Build/BatchFiles/Build.bat", "Build/BatchFiles/RunUAT.bat",
-                     "Binaries/Win64/UnrealEditor.exe", "Build/Build.version"):
+        for name in ENGINE_FILES:
             if not (base / name).is_file():
                 faults.append(f"Missing engine file {name}")
         version = base / "Build/Build.version"

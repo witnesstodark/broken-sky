@@ -1,0 +1,41 @@
+# Mac, 18 Dec 2026: which kind of thing costs the graphics card its time in the slowest view of l4_cost_low (view 2, the
+# long view over the square), on the Low preset. One show flag at a time is switched off, the view is measured with BSPerf
+# for 3 s, and the flag is switched on again. Read the BSPerf lines in the order: none, Landscape, StaticMeshes, InstancedStaticMeshes, InstancedFoliage, InstancedGrass, SkeletalMeshes, Translucency, DynamicShadows, Decals.
+0.2   BSGraphicsPreset 0
+0.5   BSUIScale 1.0
+0.6   BSUIShow all 0
+0.7   BSAIClear
+3.0   BSDev goto -139400 52350 0
+7.0   BSPhotoCamOver -139400 52350 170 0 0 0 50
+7.1   BSPhotoLookAtOver -136300 53300 0 0.5 0.5
+11.0  BSPerf 3
+15.0  ShowFlag.Landscape 0
+16.0  BSPerf 3
+19.6  ShowFlag.Landscape 2
+20.0  ShowFlag.StaticMeshes 0
+21.0  BSPerf 3
+24.6  ShowFlag.StaticMeshes 2
+25.0  ShowFlag.InstancedStaticMeshes 0
+26.0  BSPerf 3
+29.6  ShowFlag.InstancedStaticMeshes 2
+30.0  ShowFlag.InstancedFoliage 0
+31.0  BSPerf 3
+34.6  ShowFlag.InstancedFoliage 2
+35.0  ShowFlag.InstancedGrass 0
+36.0  BSPerf 3
+39.6  ShowFlag.InstancedGrass 2
+40.0  ShowFlag.SkeletalMeshes 0
+41.0  BSPerf 3
+44.6  ShowFlag.SkeletalMeshes 2
+45.0  ShowFlag.Translucency 0
+46.0  BSPerf 3
+49.6  ShowFlag.Translucency 2
+50.0  ShowFlag.DynamicShadows 0
+51.0  BSPerf 3
+54.6  ShowFlag.DynamicShadows 2
+55.0  ShowFlag.Decals 0
+56.0  BSPerf 3
+59.6  ShowFlag.Decals 2
+60.0  BSPhotoOff
+60.5  BSGraphicsReset
+61.5  quit
