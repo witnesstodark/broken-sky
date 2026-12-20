@@ -93,7 +93,7 @@ python game/Tools/setup.py
 pwsh -File game/Tools/build.ps1
 ```
 
-The clone is about 450 MB, mostly the wiki's pictures. `get_assets.py` then downloads the art, about 4.3 GB, from a separate file server and checks every file. Run it again if the connection breaks and it carries on where it stopped. The [build guide](docs/BUILDING.md) has every step, including packaging your own version.
+The clone is about 450 MB, mostly the wiki's pictures. `get_assets.py` then downloads the art, about 4.3 GB, from a separate file server and checks every file. Run it again if the connection breaks and it carries on where it stopped. The [build guide](docs/BUILDING.md) has every step, including packaging your own version. On Linux, see the [experimental Linux guide](docs/BUILDING-LINUX.md).
 
 ## Build it with me
 
