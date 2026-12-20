@@ -1,4 +1,4 @@
-"""Non-destructive preflight for a local Windows build."""
+"""Non-destructive preflight for a local Windows or Linux build."""
 import argparse
 import json
 import os
@@ -18,8 +18,13 @@ def check(engine, dev=False):
         faults.append("Set BROKEN_SKY_ENGINE to the folder containing Engine.")
     else:
         base = Path(engine) / "Engine"
-        for name in ("Build/BatchFiles/Build.bat", "Build/BatchFiles/RunUAT.bat",
-                     "Binaries/Win64/UnrealEditor.exe", "Build/Build.version"):
+        if sys.platform.startswith("linux"):
+            required = ("Build/BatchFiles/Linux/Build.sh", "Build/BatchFiles/RunUAT.sh",
+                        "Binaries/Linux/UnrealEditor", "Build/Build.version")
+        else:
+            required = ("Build/BatchFiles/Build.bat", "Build/BatchFiles/RunUAT.bat",
+                        "Binaries/Win64/UnrealEditor.exe", "Build/Build.version")
+        for name in required:
             if not (base / name).is_file():
                 faults.append(f"Missing engine file {name}")
         version = base / "Build/Build.version"
@@ -34,7 +39,7 @@ def check(engine, dev=False):
     else:
         with level.open("rb") as f:
             if f.read(4) != b"\xc1\x83\x2a\x9e":
-                faults.append(f"{level.name} is not a Win64 Unreal package.")
+                faults.append(f"{level.name} is not an Unreal package.")
     try:
         status = subprocess.check_output(["git", "lfs", "ls-files", "--name-only"], cwd=GAME.parent)
     except (OSError, subprocess.CalledProcessError):
