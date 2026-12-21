@@ -179,6 +179,13 @@ try {
     $serverUp = Wait-ForLog $serverLog 'IpNetDriver listening on port' 600 $ours['server']
     "server listening: $serverUp after $([math]::Round(((Get-Date) - $started).TotalSeconds)) s"
     if (-not $serverUp) { throw 'The server did not come up: read server.log' }
+    # The editor opens its socket before the first asset scan. Until initialization
+    # finishes it cannot answer the clients' handshake, which can time out on a cold start.
+    if (-not $Build) {
+        $ready = Wait-ForLog $serverLog 'Engine is initialized\. Leaving FEngineLoop::Init' 600 $ours['server']
+        if (-not $ready) { throw 'The editor server did not finish loading: read server.log' }
+        "server initialized after $([math]::Round(((Get-Date) - $started).TotalSeconds)) s"
+    }
     Add-Sample
 
     $phase = 'clients-joining'
